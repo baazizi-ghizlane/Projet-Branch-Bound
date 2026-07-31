@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Branch & Bound - Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .code-block code {
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .file-structure {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .file-structure ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .file-structure li {
+            padding: 5px 0;
+        }
+        
+        .file-structure li:before {
+            content: "📄 ";
+            margin-right: 10px;
+        }
+        
+        .file-structure li.folder:before {
+            content: "📁 ";
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        .badge-success {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .badge-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .badge-info {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2em;
+            margin: 10px 0;
+            color: white;
+        }
+        
+        .stat-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .navigation {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        .navigation ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .navigation a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .navigation a:hover {
+            background: #f0f0f0;
+        }
+        
+        .example-box {
+            background: #e8f4f8;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Projet Branch & Bound</h1>
+            <p class="subtitle">Implémentation complète de l'algorithme Branch & Bound pour la résolution de problèmes PLNE</p>
+        </header>
+        
+        <nav class="navigation">
+            <ul>
+                <li><a href="#overview">Aperçu</a></li>
+                <li><a href="#features">Fonctionnalités</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#usage">Utilisation</a></li>
+                <li><a href="#structure">Structure</a></li>
+                <li><a href="#examples">Exemples</a></li>
+            </ul>
+        </nav>
+        
+        <div class="content" id="overview">
+            <h2>📋 Aperçu du Projet</h2>
+            <p>
+                Ce projet implémente l'algorithme <strong>Branch & Bound</strong> pour résoudre des problèmes de 
+                <strong>Programmation Linéaire en Nombres Entiers (PLNE)</strong>. Il inclut de nombreuses fonctionnalités 
+                avancées pour l'analyse, la visualisation et la comparaison des résultats.
+            </p>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>10+</h3>
+                    <p>Fonctionnalités</p>
+                </div>
+                <div class="stat-card">
+                    <h3>3</h3>
+                    <p>Stratégies</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5</h3>
+                    <p>Modules</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100%</h3>
+                    <p>Testé</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content" id="features">
+            <h2>✨ Fonctionnalités Principales</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>🎯 Stratégies de Parcours</h4>
+                    <p>Trois stratégies disponibles : DFS (Depth-First), BFS (Breadth-First), et Best-First pour optimiser l'exploration.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📊 Visualisation</h4>
+                    <p>Visualisation interactive de l'arbre B&B avec colorisation des nœuds selon leur statut (faisable, élagué, fractionnaire).</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>⚖️ Comparaison LP</h4>
+                    <p>Comparaison automatique avec la relaxation linéaire (Simplexe) pour évaluer la qualité de la solution.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📈 Analyse de Performance</h4>
+                    <p>Métriques détaillées : temps d'exécution, nombre de nœuds, profondeur de l'arbre, distribution des types de nœuds.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🎲 Heuristique Initiale</h4>
+                    <p>Solution initiale heuristique pour accélérer la convergence et améliorer l'élagage précoce.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🧪 Tests Complets</h4>
+                    <p>Suite de tests unitaires couvrant tous les aspects de l'implémentation.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content" id="installation">
+            <h2>📦 Installation</h2>
+            
+            <h3>Prérequis</h3>
+            <ul>
+                <li>Python 3.7 ou supérieur</li>
+                <li>pip (gestionnaire de paquets Python)</li>
+            </ul>
+            
+            <h3>Étapes d'installation</h3>
+            <div class="code-block">
+                <code># Cloner ou télécharger le projet<br>
+# Installer les dépendances<br>
+pip install -r requirements.txt</code>
+            </div>
+            
+            <h3>Dépendances</h3>
+            <div class="file-structure">
+                <ul>
+                    <li>numpy >= 1.20.0 (Calculs numériques)</li>
+                    <li>pulp >= 2.7.0 (Résolution LP)</li>
+                    <li>matplotlib >= 3.5.0 (Visualisation)</li>
+                    <li>networkx >= 2.8.0 (Graphes)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content" id="usage">
+            <h2>🚀 Utilisation</h2>
+            
+            <h3>Exemple de base</h3>
+            <div class="code-block">
+                <code>from branch_and_bound import BranchAndBound, print_solution<br><br>
+# Définition du problème<br>
+c = [3, 2]  # Coefficients objectif<br>
+A = [[1, 1], [1, 0]]  # Contraintes<br>
+b = [4, 2]  # Second membre<br>
+constraint_types = ['<=', '<=']<br>
+var_types = ['int', 'int']<br><br>
+# Résolution<br>
+bb = BranchAndBound(c, A, b, constraint_types, var_types, problem_type='max')<br>
+feasible, solution, value = bb.solve(strategy='best-first')<br><br>
+# Affichage<br>
+print_solution(feasible, solution, value)</code>
+            </div>
+            
+            <h3>Visualisation de l'arbre</h3>
+            <div class="code-block">
+                <code>from visualization import visualize_tree<br><br>
+# Après résolution<br>
+visualize_tree(bb, title="Mon arbre B&B", save_path="tree.png")</code>
+            </div>
+            
+            <h3>Comparaison avec LP</h3>
+            <div class="code-block">
+                <code>from comparison import compare_methods, print_comparison_report<br><br>
+results = compare_methods(c, A, b, constraint_types, var_types)<br>
+print_comparison_report(results)</code>
+            </div>
+            
+            <h3>Analyse de performance</h3>
+            <div class="code-block">
+                <code>from performance import PerformanceAnalyzer<br><br>
+analyzer = PerformanceAnalyzer(bb)<br>
+metrics = analyzer.analyze(strategy='best-first')<br>
+analyzer.print_report()</code>
+            </div>
+        </div>
+        
+        <div class="content" id="structure">
+            <h2>📁 Structure du Projet</h2>
+            
+            <div class="file-structure">
+                <ul>
+                    <li class="folder">📁 Projet Branch & Bound</li>
+                    <ul>
+                        <li>📄 branch_and_bound.py - Implémentation principale</li>
+                        <li>📄 examples.py - Exemples de problèmes</li>
+                        <li>📄 visualization.py - Module de visualisation</li>
+                        <li>📄 comparison.py - Comparaison B&B vs LP</li>
+                        <li>📄 performance.py - Analyse de performances</li>
+                        <li>📄 demo_improved.py - Démonstration complète</li>
+                        <li>📄 tests.py - Tests unitaires</li>
+                        <li>📄 requirements.txt - Dépendances</li>
+                        <li>📄 README.md - Documentation</li>
+                        <li>📄 AMELIORATIONS.md - Récapitulatif améliorations</li>
+                        <li>📄 index.html - Cette page</li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content" id="examples">
+            <h2>📚 Exemples</h2>
+            
+            <h3>Exécuter les exemples</h3>
+            <div class="code-block">
+                <code># Exemples de base<br>
+python examples.py<br><br>
+# Démonstration complète<br>
+python demo_improved.py<br><br>
+# Tests unitaires<br>
+python tests.py</code>
+            </div>
+            
+            <h3>Exemple 1 : Problème simple</h3>
+            <div class="example-box">
+                <p><strong>Max Z = 3x1 + 2x2</strong></p>
+                <p>s.c. x1 + x2 ≤ 4</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp; x1 ≤ 2</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp; x1, x2 entiers ≥ 0</p>
+                <p><strong>Solution attendue :</strong> x1=2, x2=2, Z=10</p>
+            </div>
+            
+            <h3>Exemple 2 : Problème PLNE </h3>
+            <div class="example-box">
+                <p><strong>Max Z = 45X1 + 80X2 + 120X3 + 100X4</strong></p>
+                <p>s.c. 2X1 + 4X2 + 6X3 + 5X4 ≤ 30</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp; 3X1 + 2X2 + 5X3 + 4X4 ≤ 25</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp; X3 + X4 = 1</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp; -X1 - X2 ≤ 1</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp; X1, X2 entiers ≥ 0; X3, X4 binaires</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2>🎯 Stratégies Disponibles</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>DFS (Depth-First)</h4>
+                    <p>Exploration en profondeur. Efficace pour les problèmes où la solution optimale est profonde dans l'arbre.</p>
+                    <span class="badge badge-info">LIFO</span>
+                </div>
+                <div class="feature-card">
+                    <h4>BFS (Breadth-First)</h4>
+                    <p>Exploration en largeur. Explore tous les nœuds d'un niveau avant de passer au suivant.</p>
+                    <span class="badge badge-info">FIFO</span>
+                </div>
+                <div class="feature-card">
+                    <h4>Best-First</h4>
+                    <p>Exploration par priorité. Explore d'abord les nœuds avec la meilleure borne (pour maximisation).</p>
+                    <span class="badge badge-success">Heap</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2>📊 Métriques de Performance</h2>
+            <p>Le module d'analyse de performance collecte :</p>
+            <ul>
+                <li>⏱️ Temps d'exécution</li>
+                <li>🌳 Nombre de nœuds explorés</li>
+                <li>📏 Profondeur maximale de l'arbre</li>
+                <li>📈 Distribution des types de nœuds</li>
+                <li>⚡ Efficacité (solutions trouvées / nœuds explorés)</li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <h2>🔧 Configuration</h2>
+            <div class="code-block">
+                <code>bb = BranchAndBound(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;c, A, b, constraint_types, var_types,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;problem_type='max',  # 'max' ou 'min'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;epsilon=1e-6          # Tolérance numérique<br>
+)<br><br>
+feasible, solution, value = bb.solve(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;strategy='best-first',      # 'dfs', 'bfs', 'best-first'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_nodes=1000,             # Limite de nœuds<br>
+&nbsp;&nbsp;&nbsp;&nbsp;use_initial_heuristic=True  # Heuristique initiale<br>
+)</code>
+            </div>
+        </div>
+        
+    </div>
+    
+    <footer>
+        <p>📄 Projet Branch & Bound - Documentation HTML</p>
+        <p>Pour plus d'informations, consultez le README.md</p>
+    </footer>
+    
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
